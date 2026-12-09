@@ -96,6 +96,12 @@ Upstream now installs LLVM with apt rather than `llvm.sh`, so the old key
 preseed and `install_llvm` download workarounds were retired. Debian and Mint
 still use IPv4 and bounded retries for the remaining apt.llvm.org wget calls.
 
+They were rebased again against tt-metal
+`416da60d29a2736b7b099e1f0d4ba400fdbbc48c` after upstream moved the
+apt.llvm.org repository probe into `add_llvm_apt_repo` and made the llvm-23
+pin conditional. The IPv4 and bounded-retry options now also cover that
+probe, which exits on any failure other than a 404.
+
 ## Runtime ttsim patches construction pin
 
 The runtime ttsim failure patches below were constructed against tt-metal

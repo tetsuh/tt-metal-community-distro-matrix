@@ -15,12 +15,13 @@ Distro-Scope: ubuntu-26.04
  1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/install_dependencies.sh b/install_dependencies.sh
+index 0000000..0000000 100755
 --- a/install_dependencies.sh
 +++ b/install_dependencies.sh
-@@ -300,8 +300,10 @@ Pin: release n=llvm-toolchain-$OS_CODENAME-23
- Pin-Priority: 100
+@@ -328,8 +328,10 @@ Pin-Priority: 100
  EOF
-
+     fi
+ 
 -    # Install CMake from GitHub releases (skip in Docker, cmake provided via tool image)
 -    if [ "$docker" -ne 1 ]; then
 +    # Use distro CMake and LLVM archive tools on Ubuntu 26.04.
@@ -30,3 +31,6 @@ diff --git a/install_dependencies.sh b/install_dependencies.sh
          local cmake_version="4.0.2"
          local cmake_installer="/tmp/cmake-${cmake_version}-installer.sh"
          local cmake_arch="$(uname -m)"
+-- 
+2.43.0
+
