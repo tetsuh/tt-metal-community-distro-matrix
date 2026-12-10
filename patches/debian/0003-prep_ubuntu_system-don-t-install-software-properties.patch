@@ -12,10 +12,19 @@ Distro-Scope: debian-12, debian-13
  1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/install_dependencies.sh b/install_dependencies.sh
-index 98d4f19..751365a 100755
+index 0000000..0000000 100755
 --- a/install_dependencies.sh
 +++ b/install_dependencies.sh
-@@ -272,18 +272,24 @@ prep_ubuntu_system() {
+@@ -287,7 +287,7 @@ add_llvm_apt_repo() {
+     local url="https://apt.llvm.org/$OS_CODENAME/dists/llvm-toolchain-$OS_CODENAME-$version/Release"
+     local probe # separate from the assignment so $? is wget's
+ 
+-    if probe="$(wget -S --spider --tries=3 --timeout=20 "$url" 2>&1)"; then
++    if probe="$(wget -4 -S --spider --tries=3 --timeout=20 --retry-connrefused "$url" 2>&1)"; then
+         echo "deb [signed-by=$keyring] https://apt.llvm.org/$OS_CODENAME/ llvm-toolchain-$OS_CODENAME-$version main" | tee "/etc/apt/sources.list.d/llvm-$version.list"
+         return 0
+     fi
+@@ -306,13 +306,19 @@ prep_ubuntu_system() {
      echo "[INFO] Preparing Ubuntu/Debian system..."
      # Update package lists and install basic tools
      apt-get update
@@ -36,10 +45,7 @@ index 98d4f19..751365a 100755
 +    ( set -o pipefail; wget -4 --timeout=15 --tries=3 --retry-connrefused -O - https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor --batch --yes --no-tty -o "$llvm_keyring_tmp" )
      chmod 0644 "$llvm_keyring_tmp"
      mv -f "$llvm_keyring_tmp" "$llvm_keyring"
-     # apt.llvm.org doesn't publish v20 for newer releases (e.g. Ubuntu 26.04, whose
-     # own archive ships clang-20), and a missing repo makes apt-get update fail.
--    if wget -q --spider "https://apt.llvm.org/$OS_CODENAME/dists/llvm-toolchain-$OS_CODENAME-20/Release"; then
-+    if wget -4 -q --timeout=15 --tries=3 --retry-connrefused --spider "https://apt.llvm.org/$OS_CODENAME/dists/llvm-toolchain-$OS_CODENAME-20/Release"; then
-         echo "deb [signed-by=$llvm_keyring] https://apt.llvm.org/$OS_CODENAME/ llvm-toolchain-$OS_CODENAME-20 main" | tee /etc/apt/sources.list.d/llvm-20.list
-     else
-         echo "[INFO] apt.llvm.org has no LLVM 20 repository for $OS_CODENAME; using the distro archive"
+     add_llvm_apt_repo 20 "$llvm_keyring" || true
+-- 
+2.43.0
+
