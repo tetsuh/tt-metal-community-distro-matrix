@@ -15,7 +15,7 @@ diff --git a/install_dependencies.sh b/install_dependencies.sh
 index 0000000..0000000 100755
 --- a/install_dependencies.sh
 +++ b/install_dependencies.sh
-@@ -287,7 +287,7 @@ add_llvm_apt_repo() {
+@@ -322,7 +322,7 @@ add_llvm_apt_repo() {
      local url="https://apt.llvm.org/$OS_CODENAME/dists/llvm-toolchain-$OS_CODENAME-$version/Release"
      local probe # separate from the assignment so $? is wget's
  
@@ -24,8 +24,7 @@ index 0000000..0000000 100755
          echo "deb [signed-by=$keyring] https://apt.llvm.org/$OS_CODENAME/ llvm-toolchain-$OS_CODENAME-$version main" | tee "/etc/apt/sources.list.d/llvm-$version.list"
          return 0
      fi
-@@ -306,13 +306,19 @@ prep_ubuntu_system() {
-     echo "[INFO] Preparing Ubuntu/Debian system..."
+@@ -342,4 +342,10 @@ prep_ubuntu_system() {
      # Update package lists and install basic tools
      apt-get update
 -    apt-get install -y --no-install-recommends ca-certificates gpg lsb-release wget software-properties-common gnupg jq
@@ -37,7 +36,7 @@ index 0000000..0000000 100755
 +    esac
 +    apt-get install -y --no-install-recommends "${base_pkgs[@]}"
  
-     # Add LLVM repositories
+@@ -353,7 +359,7 @@ prep_ubuntu_system() {
      local llvm_keyring="/usr/share/keyrings/llvm-snapshot.gpg"
      local llvm_keyring_tmp
      llvm_keyring_tmp="$(mktemp "${llvm_keyring}.XXXXXX")"

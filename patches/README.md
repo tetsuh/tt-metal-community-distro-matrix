@@ -102,6 +102,14 @@ apt.llvm.org repository probe into `add_llvm_apt_repo` and made the llvm-23
 pin conditional. The IPv4 and bounded-retry options now also cover that
 probe, which exits on any failure other than a 404.
 
+`debian/0003` was rebased once more for issue #109, after the scheduled run
+against tt-metal `de63e358e49eba9153c2549d8c5d64e336a9f5f9` failed at the
+patch stage. Upstream added an early return for hosts without prebuilt
+toolchains (`has_prebuilt_toolchains`) between the base package install and
+the LLVM repository setup, which the old second hunk spanned. It is now two
+hunks, one for the Debian 13+ package selection and one for the keyring
+download, each using only context that upstream left unchanged.
+
 ## Runtime ttsim patches construction pin
 
 The runtime ttsim failure patches below were constructed against tt-metal
