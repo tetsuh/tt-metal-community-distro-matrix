@@ -1,8 +1,8 @@
 {
-  "recorded_at": "2026-11-25T23:45:15Z",
-  "run_dir": "runs/45714890282",
-  "run_id": "45714890282",
-  "run_url": "https://github.com/tetsuh/tt-metal-community-distro-matrix/actions/runs/45714890282",
+  "recorded_at": "2026-12-27T19:43:44Z",
+  "run_dir": "runs/52151514496",
+  "run_id": "52151514496",
+  "run_url": "https://github.com/tetsuh/tt-metal-community-distro-matrix/actions/runs/52151514496",
   "schema_version": 1,
   "target_count": 9,
   "targets": [
@@ -89,11 +89,11 @@
       "install_status_patched": "success",
       "install_status_vanilla": "failure",
       "patch_count": 2,
-      "runtime_failure_stage": "runtime",
+      "runtime_failure_stage": "na",
       "runtime_python_version": "3.14",
       "runtime_skip_reason": "",
       "runtime_smoke_target": "test_risc_compute.py::test_risc_compute",
-      "runtime_status": "failure",
+      "runtime_status": "success",
       "runtime_ttsim_python_version": "3.13.11",
       "status": "success",
       "target_os": "ubuntu-26.04",
@@ -180,5 +180,5 @@
   ],
   "tt_metal_ref": "main",
   "tt_metal_repo": "tenstorrent/tt-metal",
-  "tt_metal_sha": "7d3a6a4b29b7db0c71cfe482e6518ea6379ae8f3"
+  "tt_metal_sha": "0549c48ff32a2e68c910e0b2fbedb7e4e9c834c9"
 }
